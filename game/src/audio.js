@@ -35,5 +35,6 @@ export const sfx = {
   hint() { tone(1180, 0, 0.3, "sine", 0.07); tone(1560, 0.12, 0.35, "sine", 0.06); },
   click() { tone(520, 0, 0.07, "triangle", 0.06); },
   win() { [523, 659, 784, 1046, 1318].forEach((f, i) => tone(f, i * 0.11, 0.4, "sine", 0.12)); },
+  trophy() { [784, 988, 1175, 1568].forEach((f, i) => tone(f, i * 0.09, 0.35, "triangle", 0.13)); },
   lose() { [392, 330, 262].forEach((f, i) => tone(f, i * 0.16, 0.35, "triangle", 0.1)); },
 };

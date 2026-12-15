@@ -1,93 +1,106 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Twin Tales — Spot the Difference</title>
+<title>Twin Tales II — Spot the Difference</title>
 <style>
-  * { box-sizing: border-box; margin: 0; }
-  body { font-family: Georgia, serif; background: radial-gradient(1200px 700px at 50% -10%, #4a3a7d, #241b45 70%); color: #fdf6e3; min-height: 100vh; padding: 18px 22px 26px; }
-  header { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
-  h1 { font-size: 40px; letter-spacing: 1px; }
-  h1 .accent { color: #f1c40f; }
-  .tagline { font-style: italic; color: #cfc4f0; font-size: 17px; }
-  #levelName { margin-left: auto; font-size: 19px; color: #ffe9a8; }
-  .hud { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 14px 0 10px; }
-  .pill { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: 8px 18px; font-size: 18px; font-weight: bold; }
-  #remaining { background: #e84393; border-color: #ff8fc0; font-size: 21px; }
-  #timer.danger { background: #c0392b; color: #fff; }
-  button { font-family: inherit; cursor: pointer; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.12); color: #fdf6e3; padding: 9px 20px; font-size: 17px; font-weight: bold; }
-  button:hover { background: rgba(255,255,255,.24); }
-  #hints { background: #b7950b; }
-  .progress { height: 12px; background: rgba(255,255,255,.14); border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
-  #progressFill { height: 100%; width: 0; background: linear-gradient(90deg, #2ecc71, #f1c40f); transition: width .35s; }
-  .stage { display: flex; gap: 20px; justify-content: center; }
-  figure { flex: 1 1 0; max-width: 640px; }
-  canvas { width: 100%; height: auto; display: block; border-radius: 16px; border: 5px solid #f5e6c4; box-shadow: 0 18px 44px rgba(0,0,0,.45); cursor: crosshair; background: #87b5d6; }
-  figcaption { text-align: center; margin-top: 8px; font-size: 16px; color: #cfc4f0; font-style: italic; }
-  #log { margin: 14px auto 0; max-width: 1300px; min-height: 30px; display: flex; gap: 26px; flex-wrap: wrap; justify-content: center; font-size: 16px; color: #e8defc; }
-  .sheet { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(20,14,44,.78); z-index: 5; padding: 24px; }
-  .card { background: linear-gradient(160deg, #3b2d6b, #2a2050); border: 2px solid #f5e6c4; border-radius: 22px; padding: 30px 38px; max-width: 980px; width: 100%; text-align: center; box-shadow: 0 30px 80px rgba(0,0,0,.55); }
-  .card h2 { font-size: 42px; margin-bottom: 6px; }
-  .card p { color: #d9cdf5; font-size: 18px; line-height: 1.5; }
-  #levelGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 22px 0; }
-  .level-card { display: flex; flex-direction: column; gap: 3px; align-items: center; border-radius: 16px; padding: 14px 8px; background: rgba(255,255,255,.08); }
-  .level-card:hover { background: rgba(241,196,15,.22); }
-  .level-card .num { font-size: 13px; color: #f1c40f; letter-spacing: 2px; }
-  .level-card .lname { font-size: 18px; }
-  .level-card .lmeta { font-size: 13px; color: #bdb0e6; font-weight: normal; }
-  .level-card .stars { color: #f1c40f; font-size: 16px; letter-spacing: 3px; }
-  .big-btn { background: #e84393; border-color: #ff8fc0; font-size: 20px; padding: 13px 34px; margin: 4px; }
-  .big-btn.alt { background: #2980b9; border-color: #7fc4e8; }
-  #overlayStars { font-size: 52px; color: #f1c40f; letter-spacing: 10px; min-height: 62px; }
-  #overlayText { font-size: 21px; line-height: 1.65; margin-bottom: 20px; }
-  .keys { margin-top: 16px; font-size: 14px; color: #a99bd6; }
-</style>
-</head>
-<body>
-<header>
-  <h1>Twin <span class="accent">Tales</span></h1>
-  <div class="tagline">Two pictures, one story — spot every difference.</div>
-  <div id="levelName"></div>
-</header>
+*{box-sizing:border-box;margin:0}
+body{font-family:Georgia,serif;background:radial-gradient(1300px 760px at 50% -10%,#5a4596,#211845 72%);color:#fdf6e3;min-height:100vh;padding:16px 22px 24px}
+header{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+h1{font-size:42px;letter-spacing:1px}h1 .accent{color:#f1c40f}h1 .two{color:#ff8fc0;font-size:30px}
+.tagline{font-style:italic;color:#cfc4f0;font-size:17px}
+#levelName{margin-left:auto;font-size:19px;color:#ffe9a8}
+.hud{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0 9px}
+.pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 16px;font-size:17px;font-weight:bold}
+#remaining{background:#e84393;border-color:#ff8fc0;font-size:21px}
+#timer.danger{background:#c0392b;color:#fff}
+#modePill{background:#2980b9;border-color:#7fc4e8}
+button{font-family:inherit;cursor:pointer;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fdf6e3;padding:8px 18px;font-size:16px;font-weight:bold}
+button:hover{background:rgba(255,255,255,.24)}
+#hints{background:#b7950b}
+.progress{height:12px;background:rgba(255,255,255,.14);border-radius:999px;overflow:hidden;margin-bottom:10px}
+#progressFill{height:100%;width:0;background:linear-gradient(90deg,#2ecc71,#f1c40f,#e84393);transition:width .35s}
+.guide{display:flex;gap:14px;align-items:center;background:rgba(255,246,220,.12);border:1.5px solid rgba(245,230,196,.55);border-radius:16px;padding:9px 16px;margin-bottom:12px}
+.guide .face{font-size:34px;line-height:1}
+#storyText{font-size:17.5px;line-height:1.4}
+#storyText b{color:#ffe9a8}
+#tipText{margin-left:auto;font-style:italic;color:#cfc4f0;font-size:15px;text-align:right;max-width:340px}
+.stage{display:flex;gap:20px;justify-content:center}
+figure{flex:1 1 0;max-width:640px}
+canvas{width:100%;height:auto;display:block;border-radius:16px;border:5px solid #f5e6c4;box-shadow:0 18px 44px rgba(0,0,0,.45);cursor:crosshair;background:#87b5d6}
+figcaption{text-align:center;margin-top:7px;font-size:16px;color:#cfc4f0;font-style:italic}
+#log{margin:12px auto 0;max-width:1300px;min-height:28px;display:flex;gap:24px;flex-wrap:wrap;justify-content:center;font-size:16px;color:#e8defc}
+.sheet{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(20,14,44,.8);z-index:5;padding:20px}
+.card{background:linear-gradient(160deg,#3b2d6b,#2a2050);border:2px solid #f5e6c4;border-radius:22px;padding:26px 34px;max-width:1040px;width:100%;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.55);max-height:94vh;overflow:auto}
+.card h2{font-size:40px;margin-bottom:6px}
+.card p{color:#d9cdf5;font-size:17.5px;line-height:1.5}
+#levelGrid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:18px 0}
+.level-card{display:flex;flex-direction:column;gap:2px;align-items:center;border-radius:14px;padding:11px 6px;background:rgba(255,255,255,.08)}
+.level-card:hover{background:rgba(241,196,15,.22)}
+.level-card .num{font-size:12px;color:#f1c40f;letter-spacing:2px}
+.level-card .lname{font-size:16px;line-height:1.15}
+.level-card .lmeta{font-size:12px;color:#bdb0e6;font-weight:normal}
+.level-card .stars{color:#f1c40f;font-size:14px;letter-spacing:2px}
+.big-btn{background:#e84393;border-color:#ff8fc0;font-size:19px;padding:12px 28px;margin:4px}
+.big-btn.alt{background:#2980b9;border-color:#7fc4e8}
+.big-btn.gold{background:#b7950b;border-color:#f1c40f}
+.mode-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.mode-btn{font-size:15.5px;padding:9px 18px}
+.mode-btn small{display:block;font-weight:normal;font-size:12px;color:#d9cdf5}
+#overlayStars{font-size:52px;color:#f1c40f;letter-spacing:10px;min-height:62px}
+#overlayText{font-size:20px;line-height:1.6;margin-bottom:18px}
+.keys{margin-top:14px;font-size:14px;color:#a99bd6}
+#achGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0;text-align:left}
+.ach{border-radius:14px;padding:14px;background:rgba(255,255,255,.07);opacity:.45}
+.ach.got{opacity:1;background:rgba(241,196,15,.16);border:1px solid rgba(241,196,15,.6)}
+.ach .ai{font-size:26px}.ach .an{font-weight:bold;font-size:17px}.ach .ad{color:#cfc4f0;font-size:14px}
+#toast{position:fixed;top:22px;left:50%;transform:translateX(-50%) translateY(-90px);background:linear-gradient(160deg,#b7950b,#8a6d08);border:2px solid #ffe9a8;border-radius:16px;padding:14px 26px;font-size:19px;font-weight:bold;z-index:9;transition:transform .4s;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+#toast.show{transform:translateX(-50%) translateY(0)}
+@media(max-width:900px){#levelGrid{grid-template-columns:repeat(3,1fr)}#achGrid{grid-template-columns:1fr 1fr}.stage{flex-direction:column;align-items:center}}
+</style></head><body>
+<header><h1>Twin <span class="accent">Tales</span> <span class="two">II</span></h1>
+<div class="tagline">Two pictures, one story — eighteen chapters, spot every difference.</div>
+<div id="levelName"></div></header>
 <div class="hud">
-  <span class="pill" id="remaining">5 to find</span>
-  <span class="pill" id="foundCount">0 / 5 found</span>
-  <span class="pill" id="timer">2:30</span>
-  <span class="pill" id="score">Score 0</span>
-  <span class="pill" id="streak">Streak —</span>
-  <button id="hints">Hint (3)</button>
-  <button id="pauseBtn">Pause</button>
-  <button id="soundBtn">Sound on</button>
-  <button id="menuBtn">Storybook</button>
+<span class="pill" id="remaining">5 to find</span><span class="pill" id="foundCount">0 / 5 found</span>
+<span class="pill" id="timer">2:30</span><span class="pill" id="score">Score 0</span>
+<span class="pill" id="streak">Streak —</span><span class="pill" id="accuracy">Accuracy —</span>
+<span class="pill" id="modePill">Story</span>
+<button id="hints">Hint (3)</button><button id="pauseBtn">Pause</button>
+<button id="soundBtn">Sound on</button><button id="achBtn">🏆 Trophies</button><button id="menuBtn">Storybook</button>
 </div>
 <div class="progress"><div id="progressFill"></div></div>
+<div class="guide"><div class="face" id="guideFace">🦊</div><div id="storyText"></div><div id="tipText"></div></div>
 <div class="stage">
-  <figure><canvas id="left" width="640" height="560"></canvas><figcaption>The original picture</figcaption></figure>
-  <figure><canvas id="right" width="640" height="560"></canvas><figcaption>The twin — something changed…</figcaption></figure>
+<figure><canvas id="left" width="640" height="560"></canvas><figcaption>The original picture — Pip the fox watches</figcaption></figure>
+<figure><canvas id="right" width="640" height="560"></canvas><figcaption>The twin — Oona the owl knows something changed…</figcaption></figure>
 </div>
 <div id="log"></div>
-<div class="sheet" id="menu">
-  <div class="card">
-    <h2>The Twin Tales Storybook</h2>
-    <p>Twelve hand-drawn pictures, each with a mischievous twin.<br>
-    Click a difference on either picture to ring it on both. Wrong clicks cost 5 seconds.<br>
-    Chain finds for streak bonuses, spend hints wisely, and earn three stars a chapter.</p>
-    <div id="levelGrid"></div>
-    <button class="big-btn" id="dailyBtn">✦ Daily Picture</button>
-    <button class="big-btn alt" id="endlessBtn">∞ Endless Trail</button>
-    <div class="keys">Keys: H hint · P / Space pause · Esc storybook</div>
-  </div>
+<div id="toast"></div>
+<div class="sheet" id="menu"><div class="card">
+<h2>The Twin Tales Storybook</h2>
+<p>Eighteen hand-drawn pictures in two books, each with a mischievous twin.<br>
+Click a difference on either picture to ring it on both. Chain finds for streak bonuses,
+earn stars and trophies, and help Pip &amp; Oona set every story straight.</p>
+<div id="levelGrid"></div>
+<button class="big-btn" id="dailyBtn">✦ Daily Picture</button>
+<button class="big-btn alt" id="endlessBtn">∞ Endless Trail</button>
+<button class="big-btn gold" id="menuAchBtn">🏆 Trophies</button>
+<div class="mode-row">
+<button class="mode-btn" id="blitzBtn">⚡ Blitz<small>60 seconds, double points</small></button>
+<button class="mode-btn" id="zenBtn">🍃 Zen<small>no timer, no penalties</small></button>
+<button class="mode-btn" id="hardBtn">💀 Hardcore<small>1 hint, misses cost 10s</small></button>
 </div>
-<div class="sheet" id="overlay">
-  <div class="card">
-    <h2 id="overlayTitle">Picture complete!</h2>
-    <div id="overlayStars"></div>
-    <p id="overlayText"></p>
-    <button class="big-btn" id="nextBtn">Next chapter →</button>
-    <button class="big-btn alt" id="againBtn">Play again</button>
-  </div>
-</div>
+<div class="keys">Keys: H hint · P / Space pause · Esc storybook · A trophies</div>
+</div></div>
+<div class="sheet" id="achSheet"><div class="card">
+<h2>🏆 Trophy Shelf</h2><p id="achSummary"></p><div id="achGrid"></div>
+<button class="big-btn" id="achClose">Back to the story</button>
+</div></div>
+<div class="sheet" id="overlay"><div class="card">
+<h2 id="overlayTitle">Picture complete!</h2><div id="overlayStars"></div><p id="overlayText"></p>
+<button class="big-btn" id="nextBtn">Next chapter →</button>
+<button class="big-btn alt" id="againBtn">Play again</button>
+<button class="big-btn gold" id="overlayMenuBtn">Storybook</button>
+</div></div>
 <script type="module" src="src/main.js"></script>
-</body>
-</html>
+</body></html>

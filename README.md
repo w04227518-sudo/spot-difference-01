@@ -1,26 +1,30 @@
-# Twin Tales — Spot the Difference
+# Twin Tales II — Spot the Difference
 
 [![make.fun · best-spot-the-difference-game-20261215-0400](https://make.fun/badge/best-spot-the-difference-game-20261215-0400.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
 [![rank](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/w04227518-sudo/spot-difference-01/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
 [![reward](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/w04227518-sudo/spot-difference-01/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
 
-A storybook spot-the-difference game. Twelve hand-drawn pictures — a sunrise
-garden, a gull harbor, a lantern fair, a moonlit observatory and more — each
-with a mischievous twin. Click a difference on either picture and it rings on
-both; the counter always shows how many remain.
+A storybook spot-the-difference game, second edition. **Eighteen hand-drawn
+pictures in two books** — sunrise garden, lantern fair, kite festival, pumpkin
+hollow, rocket yard, crystal cavern, penguin parade and more — each with a
+mischievous twin. Pip the fox and Oona the owl narrate every chapter, react to
+your finds and misses, and offer a tip per picture. Click a difference on
+either picture and it rings on both; the counter always shows how many remain.
 
 ## Features
 
-- **12-chapter campaign** with rising difference counts (5 → 10), star ratings
-  saved between visits, and a storybook level select
-- **Daily Picture** seeded by the date, and an **Endless Trail** of random scenes
-- Timer with wrong-click penalties (−5s), streak bonuses, 3 hints per picture
-  that glimmer on both sides, pause, and a found-difference log
-- Every picture drawn from code on canvas — flowers, boats, pastries,
-  mushrooms, lanterns, shells, books, snow friends, cacti, gears, star charms
-  and butterflies that vanish, change colour, grow, shrink or turn around
-- WebAudio chimes (no audio files), keyboard controls (H hint, P pause, Esc menu)
-- Runs offline from static files, no network requests
+- **18-chapter campaign** (Book One + Book Two) with story dialogue, rising
+  difference counts (5 → 12), star ratings saved between visits
+- **Six ways to play**: Story, Daily Picture (date-seeded), Endless Trail,
+  ⚡ Blitz (60s, double points), 🍃 Zen (no timer), 💀 Hardcore (1 hint, −10s)
+- **12 trophies** to unlock (Sharp Eyes, Owl's Pride, Story Master…), accuracy
+  tracking, streak bonuses, time bonuses, best-score record
+- Six difference kinds: vanish, appear, change colour, grow, shrink, turn
+  around — across 18 object families drawn from code on canvas
+- Layered scenes: gradient skies, landmarks (ferris wheel, lighthouse beam,
+  rainbow falls, crystal cluster), dense foreground dressing, mascot guides
+- WebAudio chimes (no audio files), keyboard controls (H hint, P pause,
+  Esc storybook, A trophies), runs offline from static files
 
 ## Run it
 
