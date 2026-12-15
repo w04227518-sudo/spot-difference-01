@@ -1,4 +1,4 @@
-// Twin Tales II painter: layered skies, landmarks, dense dressing,
+// Twin Tales III painter: layered skies, landmarks, dense dressing,
 // detailed objects, mascots, rings and hint glimmers. variant 1 = twin.
 import { PALETTES } from "./scenes.js";
 const W=640,H=560;
@@ -19,6 +19,7 @@ export function drawPicture(c,level,levelIndex,field,diffs,variant,marks,hint,ti
   field.sky.forEach((s,i)=>skySpeck(c,s,pal,level,i,time));
   farLayer(c,level);
   hero(c,level,time);
+  garland(c,field,pal,time);
   ground(c,level,field,pal);
   // items back-to-front
   const diffBy=new Map(diffs.map(d=>[d.index,d]));
@@ -38,6 +39,13 @@ export function drawPicture(c,level,levelIndex,field,diffs,variant,marks,hint,ti
   vignette(c);
   if(hint)hintRing(c,hint,time);
   marks.forEach(m=>ring(c,m.x*W,m.y*H,m.r*W,time));
+}
+function garland(c,field,pal,time){
+  if(!field.garland)return;
+  c.strokeStyle="rgba(90,60,40,.55)";c.lineWidth=2.5;c.beginPath();
+  field.garland.forEach((g,i)=>{const x=g.x*W,y=g.y*H;i?c.lineTo(x,y):c.moveTo(x,y);});c.stroke();
+  field.garland.forEach((g,i)=>{const x=g.x*W,y=g.y*H+Math.sin(time/600+i)*1.5;
+    tri(c,x-9,y,x+9,y,x,y+16,pal[g.c]);circ(c,x,y,2.6,"#fff3b0");});
 }
 function celestial(c,level,time){
   const x=520,y=92;
@@ -123,6 +131,21 @@ function hero(c,level,time){
     else{rr(c,-86,-74,172,78,8,"#dfe6e9");c.beginPath();c.arc(0,-74,88,Math.PI,0);c.fillStyle="#95a5a6";c.fill();rr(c,-8,-168,16,58,6,"#34495e");
       c.save();c.translate(26,-128);c.rotate(-0.62);rr(c,-16,-78,32,92,12,"#b7950b");rr(c,-20,-92,40,22,8,"#f1c40f");c.restore();
       rr(c,-18,-46,36,50,8,"#5d4037");[-58,58].forEach(dx=>rr(c,dx-13,-52,26,26,4,"#ffe9a8"));}
+  }else if(h==="castle"){
+    rr(c,-86,-118,172,122,6,"#cfc4e8");rr(c,-112,-152,44,156,6,"#b8a8d9");rr(c,68,-152,44,156,6,"#b8a8d9");
+    tri(c,-118,-152,-90,-196,-62,-152,"#e84393");tri(c,62,-152,90,-196,118,-152,"#e84393");tri(c,-30,-118,0,-172,30,-118,"#9b59b6");
+    line(c,0,-172,0,-198,4,"#5d4037");tri(c,0,-198,30,-188,0,-178,"#f1c40f");
+    [-90,90].forEach(dx=>{rr(c,dx-11,-128,22,30,9,"#ffe9a8");rr(c,dx-11,-82,22,30,9,"#aee6ff");});
+    rr(c,-24,-66,48,70,20,"#5d4037");circ(c,12,-34,4,"#f1c40f");circ(c,0,-92,17,"#ffffff");circ(c,0,-92,12,"#ffe9a8");
+    for(let i=0;i<7;i++)rr(c,-84+i*25,-128,15,14,2,"#b8a8d9");
+    [-64,-32,32,64].forEach((dx,i)=>circ(c,dx,-18,8,["#e84393","#f1c40f","#00cec9","#e74c3c"][i]));
+  }else if(h==="windmill"){
+    tri(c,-52,4,-26,-150,26,-150,52,4,"#fdf0d5");tri(c,-30,-148,0,-186,30,-148,"#c0392b");
+    rr(c,-16,-58,32,62,12,"#7a4a2b");rr(c,-12,-118,24,26,5,"#aee6ff");
+    c.save();c.translate(0,-152);c.rotate(time/2600);
+    for(let i=0;i<4;i++){c.save();c.rotate(i*Math.PI/2);rr(c,-7,-104,30,96,8,"rgba(255,248,230,.92)");rr(c,-7,-104,30,16,6,"#e84393");c.restore();}
+    circ(c,0,0,12,"#b7950b");c.restore();
+    [-78,78].forEach(dx=>{circ(c,dx,-24,20,"#f6c453");circ(c,dx,-24,9,"#8a5a2b");line(c,dx,4,dx,-14,5,"#3f7d46");});
   }else if(h==="falls"){
     ["#e74c3c","#f39c12","#f1c40f","#2ecc71","#3498db","#9b59b6"].forEach((col,i)=>{c.strokeStyle=col;c.lineWidth=13;c.globalAlpha=.8;c.beginPath();c.arc(0,-36,150-i*14,Math.PI*1.08,Math.PI*1.92);c.stroke();c.globalAlpha=1;});
     rr(c,-34,-128,68,132,10,"rgba(174,230,255,.9)");for(let i=0;i<6;i++)line(c,-24+i*10,-124,-24+i*10,0,4,"rgba(255,255,255,.75)");
@@ -257,6 +280,37 @@ function item(c,kind,x,y,s,col,alt,flip,time){
       tri(c,-4,-10,4,-10,0,-5,"#f39c12");rr(c,-11,-7,22,7,3.5,col);rr(c,6,0,7,13,3,col);
       ell(c,-17,0,6,13,"#22303f");ell(c,17,0,6,13,"#22303f");
       ell(c,-8,21,7,3.5,"#f39c12");ell(c,8,21,7,3.5,"#f39c12");break;
+    case "balloon":
+      c.translate(0,bob-10);ell(c,0,-16,20,24,col);
+      c.strokeStyle="rgba(255,255,255,.65)";c.lineWidth=3;
+      [-11,0,11].forEach(dx=>{c.beginPath();c.ellipse(dx*0.45,-16,Math.abs(dx)+3,24,0,0,TAU);c.stroke();});
+      ell(c,0,-16,7,24,alt);line(c,-12,4,-8,16,2.5,"#5d4037");line(c,12,4,8,16,2.5,"#5d4037");
+      rr(c,-10,15,20,13,3,"#a9744f");circ(c,0,15,4.5,"#f5e6c4");break;
+    case "bee":
+      c.translate(0,bob-6);ell(c,-4,-16,13,8,"rgba(200,235,255,.85)");ell(c,9,-18,11,7,"rgba(200,235,255,.7)");
+      ell(c,0,0,20,14,"#f6c453");rr(c,-9,-13,7,27,3,"#2d2d2d");rr(c,3,-13,7,27,3,"#2d2d2d");
+      circ(c,16,-3,8,"#f6c453");circ(c,18,-5,2.4,"#2d2d2d");tri(c,-19,-3,-29,1,-19,5,col);break;
+    case "umbrella":
+      c.beginPath();c.arc(0,-6,25,Math.PI,0);c.fillStyle=col;c.fill();
+      for(let i=0;i<4;i++){c.beginPath();c.moveTo(0,-31);c.arc(0,-6,25,Math.PI+i*Math.PI/4,Math.PI+(i+1)*Math.PI/4);c.closePath();c.fillStyle=i%2?alt:"rgba(255,255,255,.25)";c.fill();}
+      line(c,0,-31,0,18,4,"#5d4037");c.strokeStyle="#5d4037";c.lineWidth=4;c.beginPath();c.arc(6,18,7,0,Math.PI);c.stroke();
+      circ(c,0,-34,3.5,alt);[-16,16].forEach(dx=>line(c,dx,2,dx-3,12,2,"rgba(174,230,255,.8)"));break;
+    case "train":
+      c.translate(0,bob);rr(c,-24,-14,44,24,5,col);rr(c,8,-28,16,16,4,alt);rr(c,-28,-26,12,14,3,"#34495e");
+      [-16,-2].forEach(dx=>rr(c,dx,-9,10,10,2,"#aee6ff"));
+      circ(c,-14,14,7,"#2d2d2d");circ(c,10,14,7,"#2d2d2d");circ(c,-14,14,3,"#f1c40f");circ(c,10,14,3,"#f1c40f");
+      circ(c,24,-34,6,"rgba(255,255,255,.75)");circ(c,31,-42,8,"rgba(255,255,255,.55)");break;
+    case "firefly":
+      c.translate(0,bob-4);circ(c,0,0,26,"rgba(255,240,150,.30)");circ(c,0,0,15,"rgba(255,240,150,.35)");
+      ell(c,-9,-10,11,6,"rgba(200,235,255,.8)");ell(c,9,-10,11,6,"rgba(200,235,255,.8)");
+      ell(c,0,2,9,13,col);circ(c,0,9,6,"#ffe873");circ(c,-3,-8,2,"#2d2d2d");circ(c,3,-8,2,"#2d2d2d");break;
+    case "dragon":
+      c.translate(0,bob-4);tri(c,-4,-12,-30,-34,-24,-4,alt);tri(c,6,-14,28,-36,22,-4,col);
+      ell(c,0,2,17,15,col);ell(c,0,7,10,10,"#fdf0d5");circ(c,13,-13,11,col);
+      tri(c,7,-22,4,-33,13,-24,"#f5e6c4");tri(c,16,-23,17,-34,22,-24,"#f5e6c4");
+      circ(c,16,-15,2.6,"#2d2d2d");ell(c,21,-9,6,4,"#fdf0d5");circ(c,23,-10,1.6,"#e74c3c");
+      c.strokeStyle=col;c.lineWidth=8;c.beginPath();c.moveTo(-14,8);c.quadraticCurveTo(-30,12,-32,-2);c.stroke();
+      tri(c,-32,-2,-40,-12,-26,-10,alt);break;
     default:circ(c,0,-6,16,col);
   }
   c.restore();

@@ -1,4 +1,4 @@
-// Twin Tales II — 18 chapters, story guides, trophies, challenge modes.
+// Twin Tales III — 24 chapters, story guides, trophies, challenge modes.
 import { LEVELS, ACHIEVEMENTS, buildField, buildDifferences } from "./scenes.js";
 import { drawPicture } from "./draw.js";
 import { sfx, setMuted, isMuted } from "./audio.js";
@@ -8,9 +8,9 @@ const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d;}catch{retu
 const state={screen:"menu",mode:"campaign",levelIndex:0,seed:1,field:null,diffs:[],found:0,
   score:0,streak:0,bestStreak:0,misses:0,clicks:0,hints:3,hintsUsed:0,timeLeft:0,paused:false,
   hintPulse:null,marks:[],endlessRound:0,log:[],guide:"🦊",startedAt:0,
-  stars:load("twin-tales2-stars",load("twin-tales-stars",{})),
-  trophies:load("twin-tales2-trophies",{}),
-  stats:load("twin-tales2-stats",{found:0,wins:0,endless:0,best:0})};
+  stars:load("twin-tales3-stars",load("twin-tales-stars",{})),
+  trophies:load("twin-tales3-trophies",{}),
+  stats:load("twin-tales3-stats",{found:0,wins:0,endless:0,best:0})};
 const MODES={campaign:{label:"Story",time:1,hints:3,penalty:5,mult:1},
   daily:{label:"Daily",time:1,hints:3,penalty:5,mult:1},
   endless:{label:"Endless",time:1,hints:3,penalty:5,mult:1},
@@ -19,9 +19,9 @@ const MODES={campaign:{label:"Story",time:1,hints:3,penalty:5,mult:1},
   hardcore:{label:"💀 Hardcore",time:0.8,hints:1,penalty:10,mult:3}};
 const level=()=>LEVELS[state.levelIndex%LEVELS.length];
 const remaining=()=>state.diffs.length-state.found;
-function save(){localStorage.setItem("twin-tales2-stars",JSON.stringify(state.stars));
-  localStorage.setItem("twin-tales2-trophies",JSON.stringify(state.trophies));
-  localStorage.setItem("twin-tales2-stats",JSON.stringify(state.stats));}
+function save(){localStorage.setItem("twin-tales3-stars",JSON.stringify(state.stars));
+  localStorage.setItem("twin-tales3-trophies",JSON.stringify(state.trophies));
+  localStorage.setItem("twin-tales3-stats",JSON.stringify(state.stats));}
 function startLevel(index,mode,seed){
   Object.assign(state,{mode,levelIndex:index,seed,found:0,score:0,streak:0,bestStreak:0,
     misses:0,clicks:0,hintsUsed:0,paused:false,hintPulse:null,marks:[],screen:"play",startedAt:Date.now()});
@@ -64,7 +64,7 @@ function buildLevelGrid(){
     grid.innerHTML="";
     LEVELS.forEach((lv,i)=>{
       const b=document.createElement("button");b.className="level-card";
-      b.innerHTML=`<span class="num">${i<12?"BOOK I":"BOOK II"} · ${i+1}</span><span class="lname">${lv.name}</span><span class="lmeta">${lv.diffs} diffs · ${fmt(lv.time)}</span><span class="stars"></span>`;
+      b.innerHTML=`<span class="num">${i<12?"BOOK I":i<18?"BOOK II":"BOOK III"} · ${i+1}</span><span class="lname">${lv.name}</span><span class="lmeta">${lv.diffs} diffs · ${fmt(lv.time)}</span><span class="stars"></span>`;
       b.onclick=()=>{sfx.click();startLevel(i,"campaign",1000+i*37);};
       grid.appendChild(b);
     });
@@ -84,8 +84,12 @@ function checkTrophies(won){
   if(state.bestStreak>=10)award("streak10");
   const done=Object.keys(state.stars).filter(k=>state.stars[k]>0).length;
   if(LEVELS.slice(0,12).every((_,i)=>state.stars[i]>0))award("book1");
-  if(done>=18)award("book2");
-  if(Object.values(state.stars).reduce((a,b)=>a+b,0)>=36)award("stars36");
+  if(LEVELS.slice(12,18).every((_,j)=>state.stars[12+j]>0))award("book2");
+  if(done>=24)award("book3");
+  const starTotal=Object.values(state.stars).reduce((a,b)=>a+b,0);
+  if(starTotal>=36)award("stars36");
+  if(starTotal>=60)award("stars60");
+  if(state.stats.found>=100)award("found100");
   if(!won)return;
   if(state.misses===0)award("sharp");
   if(state.mode!=="zen"&&state.timeLeft>=60)award("swift");
@@ -93,6 +97,8 @@ function checkTrophies(won){
   if(state.mode==="daily")award("daily");
   if(state.mode==="blitz")award("blitz");
   if(state.stats.endless>=5)award("endless5");
+  if(state.stats.endless>=10)award("endless10");
+  if(state.mode==="hardcore")award("hardcore");
 }
 function onClick(ev,canvas){
   if(state.screen!=="play"||state.paused)return;
@@ -135,7 +141,7 @@ function win(){
   $("overlayText").innerHTML=`${level().name} solved — score <b>${state.score}</b>${timeBonus?` (incl. ${timeBonus} time bonus)`:""}<br>`+
     `Accuracy ${acc}% · best streak ×${state.bestStreak} · hints used ${state.hintsUsed}`+
     (state.mode==="campaign"&&state.levelIndex===11?"<br><b>Book One complete!</b> Book Two awaits in the storybook.":"")+
-    (state.mode==="campaign"&&state.levelIndex===17?"<br><b>The whole storybook is straight. Pip &amp; Oona bow.</b>":"");
+    (state.mode==="campaign"&&state.levelIndex===17?"<br><b>Book Two complete!</b> Book Three awaits.":state.levelIndex===23?"<br><b>The whole storybook is straight. Pip &amp; Oona bow.</b>":"");
   $("nextBtn").textContent=state.mode==="endless"?"Next round →":"Next chapter →";
   renderChrome();
 }
@@ -217,13 +223,13 @@ const shot=new URLSearchParams(location.search).get("shot");
 if(shot==="menu"){state.screen="menu";renderChrome();}
 else if(shot==="ach"){state.screen="menu";renderChrome();showTrophies();}
 else if(shot==="play"||shot==="deep"||shot==="win"){
-  startLevel(shot==="deep"?16:4,"campaign",shot==="deep"?4242:777);
+  startLevel(shot==="deep"?23:18,"campaign",shot==="deep"?4242:777);
   const n=shot==="win"?state.diffs.length:2;
   state.diffs.slice(0,n).forEach((d,i)=>{d.found=true;state.marks.push(d);
     state.log.push(`✓ ${d.label} (+${100+i*25})`);});
   state.found=n;state.clicks=n;state.streak=n;state.bestStreak=n;state.score=225;
   if(shot==="win"){state.screen="win";$("overlayTitle").textContent="Picture complete! 🎉";
     $("overlayStars").textContent="★★★";
-    $("overlayText").innerHTML=`Starlight Fair solved — score <b>1,240</b> (incl. time bonus)<br>Accuracy 100% · best streak ×7 · hints used 0`;}
+    $("overlayText").innerHTML=`Balloon Regatta solved — score <b>1,240</b> (incl. time bonus)<br>Accuracy 100% · best streak ×7 · hints used 0`;}
   renderChrome();
 }
